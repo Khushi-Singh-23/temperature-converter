@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="wrapper">
+
+        <div class="header-block">
+            <h1>Temperature<span> Converter</span></h1>
+            <p class="subtitle">Convert between Celsius, Fahrenheit and Kelvin instantly</p>
+        </div>
+
+        <label>Enter Temperature</label>
+        <input type="number" id="tempInput" placeholder="0">
+
+        <div class="unit-grid">
+            <div class="unit-box">
+                <label>From</label>
+                <select id="fromUnit">
+                    <option value="celsius">Celsius °C</option>
+                    <option value="fahrenheit">Fahrenheit °F</option>
+                    <option value="kelvin">Kelvin K</option>
+                </select>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="unit-box">
+                <label>To</label>
+                <select id="toUnit">
+                    <option value="fahrenheit">Fahrenheit °F</option>
+                    <option value="celsius">Celsius °C</option>
+                    <option value="kelvin">Kelvin K</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="convertBtn">Convert →</button>
+
+        <div id="result">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="resultValue"></div>
+            <div class="result-formula" id="resultFormula"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

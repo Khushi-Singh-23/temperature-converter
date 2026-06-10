@@ -1,0 +1,219 @@
+:root {
+    --bg: #0f0f1a;
+    --card: #1a1a2e;
+    --accent: #e94560;
+    --accent2: #f5a623;
+    --text: #ffffff;
+    --muted: #888aaa;
+    --border: #2e2e4a;
+    --input-bg: #12121f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--bg);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#wrapper {
+    background-color: var(--card);
+    width: 480px;
+    padding: 48px 40px;
+    margin: 60px auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* header */
+.header-block {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 28px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    color: var(--text);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: var(--accent);
+}
+
+.unit-grid {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.unit-box {
+    display: flex;
+    flex-direction: column;
+}
+
+select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+select:focus {
+    border-color: var(--accent);
+}
+
+.arrow {
+    text-align: center;
+    font-size: 22px;
+    color: var(--accent);
+    margin-top: 22px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: scale(1.01);
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+#result {
+    margin-top: 28px;
+    padding: 24px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+#result .result-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#result .result-value {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+#result .result-value span {
+    color: var(--accent);
+}
+
+#result .result-formula {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+#result.error {
+    border-color: var(--accent);
+}
+
+#result.error .result-value {
+    font-size: 16px;
+    color: var(--accent);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+    #wrapper {
+        width: 92%;
+        padding: 32px 24px;
+        margin: 30px auto;
+    }
+
+    .unit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+        margin: 0 auto;
+    }
+}
